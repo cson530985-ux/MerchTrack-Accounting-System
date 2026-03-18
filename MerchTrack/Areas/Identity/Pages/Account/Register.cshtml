@@ -1,0 +1,20 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace MerchTrack.Areas.Identity.Pages.Account
+{
+    public class RegisterModel : PageModel
+    {
+        public IActionResult OnGet()
+        {
+            // Redirect to login page - registration is disabled
+            return RedirectToPage("./Login");
+        }
+
+        public IActionResult OnPost()
+        {
+            // Redirect to login page - registration is disabled
+            return RedirectToPage("./Login");
+        }
+    }
+}

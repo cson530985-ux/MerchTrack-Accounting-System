@@ -1,0 +1,234 @@
+﻿@{
+    ViewData["Title"] = "Super Admin Dashboard";
+}
+
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-5 fw-bold">
+                <i class="fas fa-crown text-primary me-2"></i>
+                Super Admin Dashboard
+            </h1>
+            <p class="text-muted">Welcome back, @User.Identity?.Name</p>
+        </div>
+    </div>
+
+    <!-- Financial Overview Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card stat-card bg-gradient-success text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-white-50 mb-2">Cash Balance</h6>
+                            <h2 class="mb-0">₱@ViewBag.CashBalance.ToString("N2")</h2>
+                        </div>
+                        <i class="fas fa-money-bill-wave fa-3x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card stat-card bg-gradient-primary text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-white-50 mb-2">Revenue</h6>
+                            <h2 class="mb-0">₱@ViewBag.TotalRevenue.ToString("N2")</h2>
+                        </div>
+                        <i class="fas fa-chart-line fa-3x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card stat-card bg-gradient-info text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-white-50 mb-2">Accounts Receivable</h6>
+                            <h2 class="mb-0">₱@ViewBag.AccountsReceivable.ToString("N2")</h2>
+                        </div>
+                        <i class="fas fa-file-invoice-dollar fa-3x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card stat-card bg-gradient-warning text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-white-50 mb-2">Accounts Payable</h6>
+                            <h2 class="mb-0">₱@ViewBag.AccountsPayable.ToString("N2")</h2>
+                        </div>
+                        <i class="fas fa-file-invoice fa-3x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Business Statistics -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-box fa-3x text-primary mb-3"></i>
+                    <h3 class="mb-1">@ViewBag.TotalProducts</h3>
+                    <p class="text-muted mb-0">Total Products</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-users fa-3x text-success mb-3"></i>
+                    <h3 class="mb-1">@ViewBag.TotalCustomers</h3>
+                    <p class="text-muted mb-0">Total Customers</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-truck fa-3x text-info mb-3"></i>
+                    <h3 class="mb-1">@ViewBag.TotalVendors</h3>
+                    <p class="text-muted mb-0">Total Vendors</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
+                    <h3 class="mb-1">@ViewBag.LowStockCount</h3>
+                    <p class="text-muted mb-0">Low Stock Items</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity & Quick Links -->
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="fas fa-history me-2"></i>Recent Journal Entries</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Entry #</th>
+                                    <th>Account</th>
+                                    <th class="text-end">Debit</th>
+                                    <th class="text-end">Credit</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (ViewBag.RecentJournalEntries != null)
+                                {
+                                    foreach (var entry in ViewBag.RecentJournalEntries)
+                                    {
+                                        <tr>
+                                            <td>@entry.EntryDate.ToString("MM/dd/yyyy")</td>
+                                            <td><strong>@entry.EntryNumber</strong></td>
+                                            <td>@entry.Account?.AccountName</td>
+                                            <td class="text-end">
+                                                @if (entry.DebitAmount > 0)
+                                                {
+                                                    <span class="text-success">₱@entry.DebitAmount.ToString("N2")</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">-</span>
+                                                }
+                                            </td>
+                                            <td class="text-end">
+                                                @if (entry.CreditAmount > 0)
+                                                {
+                                                    <span class="text-danger">₱@entry.CreditAmount.ToString("N2")</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">-</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (entry.IsPosted)
+                                                {
+                                                    <span class="badge bg-success">Posted</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-warning">Pending</span>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="fas fa-link me-2"></i>Quick Links</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a asp-controller="Products" asp-action="Index" class="btn btn-outline-primary">
+                            <i class="fas fa-box me-2"></i>Manage Products
+                        </a>
+                        <a asp-controller="JournalEntries" asp-action="Index" class="btn btn-outline-success">
+                            <i class="fas fa-book me-2"></i>Journal Entries
+                        </a>
+                        <a asp-controller="AccountsPayable" asp-action="Index" class="btn btn-outline-warning">
+                            <i class="fas fa-file-invoice me-2"></i>Accounts Payable
+                        </a>
+                        <a asp-controller="AccountsReceivable" asp-action="Index" class="btn btn-outline-info">
+                            <i class="fas fa-file-invoice-dollar me-2"></i>Accounts Receivable
+                        </a>
+                        <a asp-controller="Reports" asp-action="Index" class="btn btn-outline-danger">
+                            <i class="fas fa-chart-bar me-2"></i>Financial Reports
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mt-3">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="fas fa-bell me-2"></i>Alerts</h5>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.LowStockCount > 0)
+                    {
+                        <div class="alert alert-warning mb-2">
+                            <small>
+                                <i class="fas fa-exclamation-triangle me-1"></i>
+                                @ViewBag.LowStockCount product(s) below reorder level
+                            </small>
+                        </div>
+                    }
+                    <div class="alert alert-info mb-0">
+                        <small>
+                            <i class="fas fa-info-circle me-1"></i>
+                            System running smoothly
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

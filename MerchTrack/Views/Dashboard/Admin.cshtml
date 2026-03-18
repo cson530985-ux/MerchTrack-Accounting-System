@@ -1,0 +1,878 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<style>
+    :root {
+        --primary-blue: #3498db;
+        --primary-green: #27ae60;
+        --primary-purple: #9b59b6;
+        --primary-orange: #e67e22;
+        --primary-red: #e74c3c;
+        --primary-teal: #1abc9c;
+        --dark-text: #2c3e50;
+        --light-bg: #f8f9fa;
+        --card-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        --card-hover-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+        background: var(--light-bg);
+        font-family: 'Inter', sans-serif;
+    }
+
+    /* Dashboard Container */
+    .dashboard-container {
+        padding: 30px;
+        max-width: 1600px;
+        margin: 0 auto;
+    }
+
+    /* Header Styles */
+    .dashboard-header {
+        margin-bottom: 30px;
+        position: relative;
+    }
+
+        .dashboard-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark-text);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+            .dashboard-header h1 i {
+                background: linear-gradient(135deg, var(--primary-green), var(--primary-teal));
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                font-size: 3rem;
+            }
+
+    .welcome-badge {
+        background: linear-gradient(135deg, var(--primary-green), var(--primary-teal));
+        color: white;
+        padding: 8px 20px;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 5px 15px rgba(39, 174, 96, 0.2);
+    }
+
+        .welcome-badge i {
+            font-size: 1rem;
+        }
+
+    /* Stats Cards */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+        margin-bottom: 30px;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 20px;
+        padding: 25px;
+        box-shadow: var(--card-shadow);
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(0,0,0,0.03);
+    }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-green), var(--primary-teal));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--card-hover-shadow);
+        }
+
+    .stat-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 15px;
+        font-size: 1.8rem;
+    }
+
+        .stat-icon.green {
+            background: linear-gradient(135deg, rgba(39, 174, 96, 0.1), rgba(39, 174, 96, 0.2));
+            color: var(--primary-green);
+        }
+
+        .stat-icon.blue {
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.1), rgba(52, 152, 219, 0.2));
+            color: var(--primary-blue);
+        }
+
+        .stat-icon.orange {
+            background: linear-gradient(135deg, rgba(230, 126, 34, 0.1), rgba(230, 126, 34, 0.2));
+            color: var(--primary-orange);
+        }
+
+        .stat-icon.purple {
+            background: linear-gradient(135deg, rgba(155, 89, 182, 0.1), rgba(155, 89, 182, 0.2));
+            color: var(--primary-purple);
+        }
+
+    .stat-value {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: var(--dark-text);
+        margin-bottom: 5px;
+    }
+
+    .stat-label {
+        color: #7f8c8d;
+        font-size: 0.9rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .stat-trend {
+        position: absolute;
+        top: 25px;
+        right: 25px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .trend-up {
+        color: var(--primary-green);
+    }
+
+    .trend-down {
+        color: var(--primary-red);
+    }
+
+    /* Charts Row */
+    .charts-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+        margin-bottom: 30px;
+    }
+
+    .chart-card {
+        background: white;
+        border-radius: 20px;
+        padding: 25px;
+        box-shadow: var(--card-shadow);
+    }
+
+    .chart-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+        .chart-header h5 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark-text);
+            margin: 0;
+        }
+
+            .chart-header h5 i {
+                color: var(--primary-green);
+                margin-right: 10px;
+            }
+
+    .chart-actions select {
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 5px 10px;
+        font-size: 0.85rem;
+        color: var(--dark-text);
+    }
+
+    /* Table Card */
+    .table-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: var(--card-shadow);
+        margin-bottom: 30px;
+    }
+
+    .table-header {
+        padding: 20px 25px;
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+        .table-header h5 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark-text);
+            margin: 0;
+        }
+
+            .table-header h5 i {
+                color: var(--primary-green);
+                margin-right: 10px;
+            }
+
+    .table-actions {
+        display: flex;
+        gap: 10px;
+    }
+
+    .btn-outline-primary {
+        border: 1px solid var(--primary-green);
+        color: var(--primary-green);
+        border-radius: 8px;
+        padding: 8px 15px;
+        font-size: 0.9rem;
+        transition: var(--transition);
+        background: transparent;
+    }
+
+        .btn-outline-primary:hover {
+            background: var(--primary-green);
+            color: white;
+        }
+
+    .btn-primary {
+        background: linear-gradient(135deg, var(--primary-green), var(--primary-teal));
+        border: none;
+        border-radius: 8px;
+        padding: 8px 15px;
+        font-size: 0.9rem;
+        color: white;
+        transition: var(--transition);
+    }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+        }
+
+    .table {
+        margin-bottom: 0;
+    }
+
+        .table th {
+            border-top: none;
+            color: #7f8c8d;
+            font-weight: 500;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 15px 25px;
+        }
+
+        .table td {
+            padding: 15px 25px;
+            vertical-align: middle;
+            color: var(--dark-text);
+            font-size: 0.95rem;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+    .user-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .user-avatar-sm {
+        width: 35px;
+        height: 35px;
+        background: linear-gradient(135deg, var(--primary-green), var(--primary-teal));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    .badge-role {
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+
+        .badge-role.admin {
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.1), rgba(52, 152, 219, 0.2));
+            color: var(--primary-blue);
+        }
+
+        .badge-role.manager {
+            background: linear-gradient(135deg, rgba(155, 89, 182, 0.1), rgba(155, 89, 182, 0.2));
+            color: var(--primary-purple);
+        }
+
+        .badge-role.staff {
+            background: linear-gradient(135deg, rgba(39, 174, 96, 0.1), rgba(39, 174, 96, 0.2));
+            color: var(--primary-green);
+        }
+
+    .badge-status {
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+
+        .badge-status.active {
+            background: rgba(39, 174, 96, 0.1);
+            color: var(--primary-green);
+        }
+
+        .badge-status.pending {
+            background: rgba(230, 126, 34, 0.1);
+            color: var(--primary-orange);
+        }
+
+        .badge-status.inactive {
+            background: rgba(231, 76, 60, 0.1);
+            color: var(--primary-red);
+        }
+
+    .action-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 3px;
+        transition: var(--transition);
+        cursor: pointer;
+    }
+
+        .action-btn.edit {
+            background: rgba(52, 152, 219, 0.1);
+            color: var(--primary-blue);
+        }
+
+            .action-btn.edit:hover {
+                background: var(--primary-blue);
+                color: white;
+            }
+
+        .action-btn.view {
+            background: rgba(39, 174, 96, 0.1);
+            color: var(--primary-green);
+        }
+
+            .action-btn.view:hover {
+                background: var(--primary-green);
+                color: white;
+            }
+
+    /* Quick Actions Grid */
+    .quick-actions-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .quick-action-item {
+        background: white;
+        border-radius: 15px;
+        padding: 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: var(--transition);
+        border: 1px solid rgba(0,0,0,0.03);
+        box-shadow: var(--card-shadow);
+    }
+
+        .quick-action-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--card-hover-shadow);
+        }
+
+        .quick-action-item i {
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .quick-action-item span {
+            display: block;
+            font-weight: 600;
+            color: var(--dark-text);
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+
+        .quick-action-item small {
+            color: #7f8c8d;
+            font-size: 0.8rem;
+        }
+
+    /* Activity Timeline */
+    .timeline {
+        margin-top: 20px;
+    }
+
+    .timeline-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 15px 0;
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+        }
+
+    .timeline-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+    }
+
+        .timeline-icon.green {
+            background: linear-gradient(135deg, rgba(39, 174, 96, 0.1), rgba(39, 174, 96, 0.2));
+            color: var(--primary-green);
+        }
+
+        .timeline-icon.blue {
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.1), rgba(52, 152, 219, 0.2));
+            color: var(--primary-blue);
+        }
+
+        .timeline-icon.orange {
+            background: linear-gradient(135deg, rgba(230, 126, 34, 0.1), rgba(230, 126, 34, 0.2));
+            color: var(--primary-orange);
+        }
+
+    .timeline-content {
+        flex: 1;
+    }
+
+        .timeline-content h6 {
+            font-weight: 600;
+            color: var(--dark-text);
+            margin-bottom: 3px;
+            font-size: 0.95rem;
+        }
+
+        .timeline-content p {
+            color: #7f8c8d;
+            font-size: 0.85rem;
+            margin: 0;
+        }
+
+    .timeline-time {
+        font-size: 0.75rem;
+        color: #95a5a6;
+    }
+
+    /* Responsive Design */
+    @@media (max-width: 1200px) {
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .charts-row {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .dashboard-container {
+            padding: 15px;
+        }
+
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .table-header {
+            flex-direction: column;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .table-actions {
+            width: 100%;
+        }
+
+        .btn-outline-primary {
+            flex: 1;
+        }
+    }
+</style>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<div class="dashboard-container">
+    <!-- Header Section -->
+    <div class="dashboard-header">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <h1>
+                    <i class="fas fa-user-shield"></i>
+                    Admin Dashboard
+                </h1>
+                <div class="welcome-badge">
+                    <i class="fas fa-user-circle"></i>
+                    Welcome back, @User.Identity?.Name
+                </div>
+            </div>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-primary">
+                    <i class="fas fa-download me-2"></i>Export Report
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon green">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-value">156</div>
+            <div class="stat-label">Active Users</div>
+            <div class="stat-trend trend-up">
+                <i class="fas fa-arrow-up"></i>
+                <span>+12%</span>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon orange">
+                <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-value">23</div>
+            <div class="stat-label">Pending Reviews</div>
+            <div class="stat-trend trend-up">
+                <i class="fas fa-arrow-up"></i>
+                <span>+5</span>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon blue">
+                <i class="fas fa-ticket-alt"></i>
+            </div>
+            <div class="stat-value">8</div>
+            <div class="stat-label">Support Tickets</div>
+            <div class="stat-trend trend-down">
+                <i class="fas fa-arrow-down"></i>
+                <span>-3</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="charts-row">
+        <!-- User Activity Chart -->
+        <div class="chart-card">
+            <div class="chart-header">
+                <h5><i class="fas fa-chart-line"></i>User Activity</h5>
+                <div class="chart-actions">
+                    <select>
+                        <option>Last 7 days</option>
+                        <option>Last 30 days</option>
+                        <option>Last 90 days</option>
+                    </select>
+                </div>
+            </div>
+            <div style="height: 300px; background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%); border-radius: 15px; display: flex; align-items: center; justify-content: center; color: #7f8c8d;">
+                <i class="fas fa-chart-bar fa-4x opacity-25 me-3"></i>
+                <span>Chart visualization would go here</span>
+            </div>
+        </div>
+
+        <!-- User Distribution Chart -->
+        <div class="chart-card">
+            <div class="chart-header">
+                <h5><i class="fas fa-chart-pie"></i>User Distribution</h5>
+                <div class="chart-actions">
+                    <select>
+                        <option>By Role</option>
+                        <option>By Status</option>
+                        <option>By Department</option>
+                    </select>
+                </div>
+            </div>
+            <div style="height: 300px; background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%); border-radius: 15px; display: flex; align-items: center; justify-content: center; color: #7f8c8d;">
+                <i class="fas fa-chart-pie fa-4x opacity-25 me-3"></i>
+                <span>Chart visualization would go here</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Management Table -->
+    <div class="table-card">
+        <div class="table-header">
+            <h5><i class="fas fa-users"></i>User Management</h5>
+            <div class="table-actions">
+                <button class="btn btn-outline-primary">
+                    <i class="fas fa-filter me-2"></i>Filter
+                </button>
+                <button class="btn btn-primary">
+                    <i class="fas fa-user-plus me-2"></i>Add User
+                </button>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Last Active</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="user-info">
+                                <div class="user-avatar-sm">JD</div>
+                                <span>John Doe</span>
+                            </div>
+                        </td>
+                        <td>john@example.com</td>
+                        <td><span class="badge-role manager">Manager</span></td>
+                        <td><span class="badge-status active">Active</span></td>
+                        <td>2 mins ago</td>
+                        <td>
+                            <button class="action-btn view"><i class="fas fa-eye"></i></button>
+                            <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="user-info">
+                                <div class="user-avatar-sm">JS</div>
+                                <span>Jane Smith</span>
+                            </div>
+                        </td>
+                        <td>jane@example.com</td>
+                        <td><span class="badge-role staff">Staff</span></td>
+                        <td><span class="badge-status active">Active</span></td>
+                        <td>15 mins ago</td>
+                        <td>
+                            <button class="action-btn view"><i class="fas fa-eye"></i></button>
+                            <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="user-info">
+                                <div class="user-avatar-sm">RJ</div>
+                                <span>Robert Johnson</span>
+                            </div>
+                        </td>
+                        <td>robert@example.com</td>
+                        <td><span class="badge-role admin">Admin</span></td>
+                        <td><span class="badge-status active">Active</span></td>
+                        <td>1 hour ago</td>
+                        <td>
+                            <button class="action-btn view"><i class="fas fa-eye"></i></button>
+                            <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="user-info">
+                                <div class="user-avatar-sm">EW</div>
+                                <span>Emily Wilson</span>
+                            </div>
+                        </td>
+                        <td>emily@example.com</td>
+                        <td><span class="badge-role staff">Staff</span></td>
+                        <td><span class="badge-status pending">Pending</span></td>
+                        <td>3 hours ago</td>
+                        <td>
+                            <button class="action-btn view"><i class="fas fa-eye"></i></button>
+                            <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="table-footer p-3 border-top">
+            <div class="d-flex justify-content-between align-items-center">
+                <small class="text-muted">Showing 4 of 156 users</small>
+                <button class="btn btn-link text-primary">View All Users <i class="fas fa-arrow-right ms-2"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions and Activity -->
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="table-card">
+                <div class="table-header">
+                    <h5><i class="fas fa-bolt"></i>Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="quick-actions-grid">
+                        <div class="quick-action-item" onclick="location.href='#'">
+                            <i class="fas fa-user-plus"></i>
+                            <span>Add User</span>
+                            <small>Create new account</small>
+                        </div>
+                        <div class="quick-action-item" onclick="location.href='#'">
+                            <i class="fas fa-user-tag"></i>
+                            <span>Manage Roles</span>
+                            <small>Assign permissions</small>
+                        </div>
+                        <div class="quick-action-item" onclick="location.href='#'">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Reports</span>
+                            <small>Generate analytics</small>
+                        </div>
+                        <div class="quick-action-item" onclick="location.href='#'">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Reviews</span>
+                            <small>Pending approvals</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="table-card">
+                <div class="table-header">
+                    <h5><i class="fas fa-history"></i>Recent Activity</h5>
+                </div>
+                <div class="card-body">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-icon green">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h6>User logged in</h6>
+                                <p>John Doe accessed the system</p>
+                                <div class="timeline-time">5 minutes ago</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-icon blue">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h6>New user registered</h6>
+                                <p>Sarah Connor created an account</p>
+                                <div class="timeline-time">15 minutes ago</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-icon orange">
+                                <i class="fas fa-edit"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h6>Role updated</h6>
+                                <p>Manager permissions modified</p>
+                                <div class="timeline-time">1 hour ago</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-white border-top p-3">
+                    <a href="#" class="text-primary text-decoration-none">View All Activity <i class="fas fa-arrow-right ms-2"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pending Reviews Section -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="table-card">
+                <div class="table-header">
+                    <h5><i class="fas fa-clock"></i>Pending Reviews</h5>
+                    <span class="badge-status pending">23 pending</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Type</th>
+                                <th>Submitted By</th>
+                                <th>Date</th>
+                                <th>Priority</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Product Review #1234</td>
+                                <td>Product</td>
+                                <td>John Doe</td>
+                                <td>2 days ago</td>
+                                <td><span class="badge-status pending">High</span></td>
+                                <td><button class="action-btn view"><i class="fas fa-eye"></i></button></td>
+                            </tr>
+                            <tr>
+                                <td>User Verification #5678</td>
+                                <td>User</td>
+                                <td>Jane Smith</td>
+                                <td>3 days ago</td>
+                                <td><span class="badge-status pending">Normal</span></td>
+                                <td><button class="action-btn view"><i class="fas fa-eye"></i></button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer bg-white border-top p-3">
+                    <a href="#" class="text-primary text-decoration-none">View All Pending <i class="fas fa-arrow-right ms-2"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />

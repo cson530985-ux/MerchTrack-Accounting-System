@@ -1,0 +1,672 @@
+﻿@model IEnumerable<MerchTrack.Models.Category>
+
+@{
+    ViewData["Title"] = "Product Categories";
+}
+
+<style>
+    :root {
+        --primary-purple: #9b59b6;
+        --primary-purple-dark: #8e44ad;
+        --primary-blue: #3498db;
+        --primary-green: #27ae60;
+        --primary-orange: #f39c12;
+        --primary-red: #e74c3c;
+        --dark-text: #2c3e50;
+        --light-bg: #f8f9fa;
+        --card-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        --card-hover-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        --transition: all 0.3s ease;
+        --border-radius: 15px;
+    }
+
+    body {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        font-family: 'Inter', sans-serif;
+        min-height: 100vh;
+    }
+
+    .page-wrapper {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 30px 20px;
+    }
+
+    /* Header Styles */
+    .page-header {
+        background: white;
+        border-radius: var(--border-radius);
+        padding: 25px 30px;
+        margin-bottom: 30px;
+        box-shadow: var(--card-shadow);
+        border-left: 5px solid var(--primary-purple);
+        animation: slideInDown 0.5s ease;
+    }
+
+    @@keyframes slideInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .page-header h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--dark-text);
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+        .page-header h1 i {
+            background: linear-gradient(135deg, var(--primary-purple), var(--primary-purple-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2.2rem;
+        }
+
+    .header-stats {
+        display: flex;
+        gap: 20px;
+        margin-top: 15px;
+    }
+
+    .stat-badge {
+        background: rgba(155, 89, 182, 0.1);
+        color: var(--primary-purple);
+        padding: 8px 15px;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .stat-badge i {
+            font-size: 1rem;
+        }
+
+    /* Action Bar */
+    .action-bar {
+        background: white;
+        border-radius: var(--border-radius);
+        padding: 20px 25px;
+        margin-bottom: 25px;
+        box-shadow: var(--card-shadow);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        animation: fadeInUp 0.5s ease 0.1s both;
+    }
+
+    @@keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .search-box {
+        display: flex;
+        gap: 10px;
+        flex: 1;
+        max-width: 400px;
+    }
+
+        .search-box input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+
+            .search-box input:focus {
+                outline: none;
+                border-color: var(--primary-purple);
+                box-shadow: 0 0 0 4px rgba(155, 89, 182, 0.1);
+            }
+
+    .btn-create {
+        background: linear-gradient(135deg, var(--primary-purple), var(--primary-purple-dark));
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        box-shadow: 0 5px 15px rgba(155, 89, 182, 0.3);
+    }
+
+        .btn-create:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(155, 89, 182, 0.4);
+            color: white;
+        }
+
+    .btn-filter {
+        background: #f8f9fa;
+        color: var(--dark-text);
+        border: 1px solid #e0e0e0;
+        padding: 12px 20px;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .btn-filter:hover {
+            background: white;
+            border-color: var(--primary-purple);
+            color: var(--primary-purple);
+        }
+
+    /* Categories Grid */
+    .categories-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .category-card {
+        background: white;
+        border-radius: var(--border-radius);
+        box-shadow: var(--card-shadow);
+        overflow: hidden;
+        transition: var(--transition);
+        animation: fadeInUp 0.5s ease;
+        border: 1px solid rgba(155, 89, 182, 0.1);
+        position: relative;
+    }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--card-hover-shadow);
+            border-color: var(--primary-purple);
+        }
+
+    .category-header {
+        background: linear-gradient(135deg, rgba(155, 89, 182, 0.05), rgba(155, 89, 182, 0.1));
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        border-bottom: 1px solid rgba(155, 89, 182, 0.1);
+    }
+
+    .category-icon {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, var(--primary-purple), var(--primary-purple-dark));
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+        box-shadow: 0 5px 15px rgba(155, 89, 182, 0.3);
+    }
+
+    .category-title {
+        flex: 1;
+    }
+
+        .category-title h3 {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark-text);
+        }
+
+        .category-title p {
+            margin: 3px 0 0;
+            font-size: 0.8rem;
+            color: #7f8c8d;
+        }
+
+    .category-body {
+        padding: 20px;
+    }
+
+    .category-description {
+        color: var(--dark-text);
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 15px;
+        min-height: 60px;
+    }
+
+    .category-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+        border-bottom: 1px dashed rgba(155, 89, 182, 0.2);
+    }
+
+    .product-count {
+        background: rgba(155, 89, 182, 0.1);
+        color: var(--primary-purple);
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .status-badge {
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+        .status-badge.active {
+            background: rgba(39, 174, 96, 0.1);
+            color: var(--primary-green);
+        }
+
+        .status-badge.inactive {
+            background: rgba(149, 165, 166, 0.1);
+            color: #7f8c8d;
+        }
+
+    .category-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        padding-top: 15px;
+        border-top: 1px solid rgba(155, 89, 182, 0.1);
+    }
+
+    .action-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: var(--transition);
+        cursor: pointer;
+        text-decoration: none;
+        background: #f8f9fa;
+        color: var(--dark-text);
+    }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .action-btn.edit:hover {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .action-btn.details:hover {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .action-btn.delete:hover {
+            background: var(--primary-red);
+            color: white;
+        }
+
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        background: white;
+        border-radius: var(--border-radius);
+        box-shadow: var(--card-shadow);
+    }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: var(--primary-purple);
+            opacity: 0.3;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            color: var(--dark-text);
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+
+    /* Loading Skeleton */
+    .skeleton-card {
+        background: white;
+        border-radius: var(--border-radius);
+        padding: 20px;
+        height: 250px;
+        animation: pulse 1.5s ease infinite;
+    }
+
+    @@keyframes pulse {
+        0%, 100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.5;
+        }
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .page-wrapper {
+            padding: 15px;
+        }
+
+        .action-bar {
+            flex-direction: column;
+        }
+
+        .search-box {
+            max-width: 100%;
+        }
+
+        .categories-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .page-header h1 {
+            font-size: 1.6rem;
+        }
+
+        .header-stats {
+            flex-direction: column;
+            gap: 10px;
+        }
+    }
+</style>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<div class="page-wrapper">
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <h1>
+                    <i class="fas fa-folder-tree"></i>
+                    Product Categories
+                </h1>
+                <div class="header-stats">
+                    <span class="stat-badge">
+                        <i class="fas fa-folder"></i>
+                        Total Categories: @Model.Count()
+                    </span>
+                    <span class="stat-badge">
+                        <i class="fas fa-check-circle"></i>
+                        Active: @Model.Count(c => c.IsActive)
+                    </span>
+                    <span class="stat-badge">
+                        <i class="fas fa-minus-circle"></i>
+                        Inactive: @Model.Count(c => !c.IsActive)
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Bar -->
+    <div class="action-bar">
+        <div class="search-box">
+            <input type="text" id="searchCategories" placeholder="Search categories..." />
+            <button class="btn-filter" onclick="filterCategories()">
+                <i class="fas fa-search"></i>
+                Search
+            </button>
+        </div>
+        <div class="d-flex gap-2">
+            <button class="btn-filter" onclick="toggleFilter()">
+                <i class="fas fa-filter"></i>
+                Filter
+            </button>
+            <a asp-action="Create" class="btn-create">
+                <i class="fas fa-plus"></i>
+                New Category
+            </a>
+        </div>
+    </div>
+
+    <!-- Categories Grid -->
+    @if (Model.Any())
+    {
+        <div class="categories-grid" id="categoriesGrid">
+            @foreach (var item in Model)
+            {
+                <div class="category-card" data-category-name="@item.CategoryName.ToLower()" data-status="@(item.IsActive ? "active" : "inactive")">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-folder"></i>
+                        </div>
+                        <div class="category-title">
+                            <h3>@item.CategoryName</h3>
+                            <p>ID: @item.CategoryId</p>
+                        </div>
+                    </div>
+
+                    <div class="category-body">
+                        <div class="category-description">
+                            @(string.IsNullOrEmpty(item.Description) ? "No description provided" : item.Description)
+                        </div>
+
+                        <div class="category-meta">
+                            <span class="product-count">
+                                <i class="fas fa-box"></i>
+                                0 Products
+                                <!-- TODO: Add product count when available -->
+                            </span>
+                            @if (item.IsActive)
+                            {
+                                <span class="status-badge active">
+                                    <i class="fas fa-circle" style="font-size: 0.5rem;"></i>
+                                    Active
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="status-badge inactive">
+                                    <i class="fas fa-circle" style="font-size: 0.5rem;"></i>
+                                    Inactive
+                                </span>
+                            }
+                        </div>
+
+                        <div class="category-footer">
+                            <a asp-action="Edit" asp-route-id="@item.CategoryId" class="action-btn edit" title="Edit Category">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a asp-action="Details" asp-route-id="@item.CategoryId" class="action-btn details" title="View Details">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@item.CategoryId" class="action-btn delete" title="Delete Category"
+                               onclick="return confirm('Are you sure you want to delete this category?');">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <!-- Empty State -->
+        <div class="empty-state">
+            <i class="fas fa-folder-open"></i>
+            <h3>No Categories Found</h3>
+            <p>Get started by creating your first product category.</p>
+            <a asp-action="Create" class="btn-create">
+                <i class="fas fa-plus"></i>
+                Create Category
+            </a>
+        </div>
+    }
+</div>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+@section Scripts {
+    <script>
+        // Search functionality
+        function filterCategories() {
+            const searchTerm = document.getElementById('searchCategories').value.toLowerCase();
+            const categories = document.querySelectorAll('.category-card');
+
+            categories.forEach(category => {
+                const categoryName = category.getAttribute('data-category-name');
+                if (categoryName.includes(searchTerm)) {
+                    category.style.display = 'block';
+                } else {
+                    category.style.display = 'none';
+                }
+            });
+        }
+
+        // Filter by status
+        let currentFilter = 'all';
+
+        function toggleFilter() {
+            const filterBtn = document.querySelector('.btn-filter');
+            const categories = document.querySelectorAll('.category-card');
+
+            switch(currentFilter) {
+                case 'all':
+                    currentFilter = 'active';
+                    filterBtn.innerHTML = '<i class="fas fa-filter"></i> Active Only';
+                    categories.forEach(category => {
+                        if (category.getAttribute('data-status') === 'active') {
+                            category.style.display = 'block';
+                        } else {
+                            category.style.display = 'none';
+                        }
+                    });
+                    break;
+
+                case 'active':
+                    currentFilter = 'inactive';
+                    filterBtn.innerHTML = '<i class="fas fa-filter"></i> Inactive Only';
+                    categories.forEach(category => {
+                        if (category.getAttribute('data-status') === 'inactive') {
+                            category.style.display = 'block';
+                        } else {
+                            category.style.display = 'none';
+                        }
+                    });
+                    break;
+
+                case 'inactive':
+                    currentFilter = 'all';
+                    filterBtn.innerHTML = '<i class="fas fa-filter"></i> Filter';
+                    categories.forEach(category => {
+                        category.style.display = 'block';
+                    });
+                    break;
+            }
+        }
+
+        // Real-time search as you type
+        document.getElementById('searchCategories').addEventListener('keyup', function() {
+            const searchTerm = this.value.toLowerCase();
+            const categories = document.querySelectorAll('.category-card');
+
+            categories.forEach(category => {
+                const categoryName = category.getAttribute('data-category-name');
+                if (categoryName.includes(searchTerm)) {
+                    category.style.display = 'block';
+                } else {
+                    category.style.display = 'none';
+                }
+            });
+        });
+
+        // Sort categories alphabetically
+        function sortCategories() {
+            const grid = document.getElementById('categoriesGrid');
+            const categories = Array.from(document.querySelectorAll('.category-card'));
+
+            categories.sort((a, b) => {
+                const nameA = a.getAttribute('data-category-name');
+                const nameB = b.getAttribute('data-category-name');
+                return nameA.localeCompare(nameB);
+            });
+
+            categories.forEach(category => grid.appendChild(category));
+        }
+
+        // Initialize sorting
+        sortCategories();
+
+        // Confirm delete
+        function confirmDelete(categoryName) {
+            return confirm(`Are you sure you want to delete the category "${categoryName}"? This action cannot be undone.`);
+        }
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.5s ease';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.category-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Tooltip initialization
+        document.querySelectorAll('[title]').forEach(element => {
+            element.addEventListener('mouseenter', function(e) {
+                // Custom tooltip handling if needed
+            });
+        });
+    </script>
+}

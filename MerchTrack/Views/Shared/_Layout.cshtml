@@ -1,0 +1,609 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MerchTrack</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-blue: #3498db;
+            --primary-green: #27ae60;
+            --primary-blue-dark: #2980b9;
+            --primary-green-dark: #219a52;
+            --light-bg: #f8f9fa;
+            --dark-text: #2c3e50;
+            --nav-shadow: 0 8px 30px rgba(0,0,0,0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            padding-top: 80px;
+        }
+
+        /* Navbar styles */
+        .navbar-custom {
+            background: rgba(255, 255, 255, 0.98) !important;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: var(--nav-shadow);
+            padding: 12px 0;
+            border-bottom: 3px solid transparent;
+            border-image: linear-gradient(90deg, var(--primary-blue), var(--primary-green));
+            border-image-slice: 1;
+            transition: var(--transition);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1030;
+        }
+
+            .navbar-custom .container {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            /* Brand/Logo section - always left */
+            .navbar-custom .navbar-brand {
+                display: flex;
+                align-items: center;
+                padding: 0;
+                margin-right: 2rem;
+            }
+
+                .navbar-custom .navbar-brand img {
+                    width: auto;
+                    height: 45px;
+                    object-fit: contain;
+                    border-radius: 10px;
+                    margin-right: 12px;
+                    box-shadow: 0 4px 10px rgba(52, 152, 219, 0.2);
+                    border: 2px solid white;
+                    transition: var(--transition);
+                }
+
+                .navbar-custom .navbar-brand:hover img {
+                    transform: scale(1.05);
+                    box-shadow: 0 8px 20px rgba(52, 152, 219, 0.3);
+                }
+
+                .navbar-custom .navbar-brand span {
+                    color: var(--dark-text) !important;
+                    font-size: 1.6rem;
+                    font-weight: 700;
+                    letter-spacing: -0.5px;
+                }
+
+                    .navbar-custom .navbar-brand span span {
+                        color: var(--primary-green) !important;
+                        font-weight: 800;
+                    }
+
+        /* Navigation items - left side always */
+        .navbar-nav {
+            display: flex;
+            align-items: center;
+            margin-left: 0;
+            margin-right: auto;
+        }
+
+        .navbar-custom .navbar-nav .nav-link {
+            color: var(--dark-text) !important;
+            font-weight: 500;
+            font-size: 1rem;
+            padding: 0.6rem 1rem !important;
+            margin: 0 2px;
+            border-radius: 30px;
+            transition: var(--transition);
+        }
+
+            .navbar-custom .navbar-nav .nav-link i {
+                color: var(--primary-blue);
+                transition: var(--transition);
+                margin-right: 6px;
+            }
+
+            .navbar-custom .navbar-nav .nav-link:hover {
+                background: linear-gradient(135deg, rgba(52, 152, 219, 0.1), rgba(39, 174, 96, 0.1));
+                color: var(--primary-blue) !important;
+            }
+
+                .navbar-custom .navbar-nav .nav-link:hover i {
+                    color: var(--primary-green);
+                }
+
+            .navbar-custom .navbar-nav .nav-link.active {
+                background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+                color: white !important;
+            }
+
+                .navbar-custom .navbar-nav .nav-link.active i {
+                    color: white;
+                }
+
+        /* Right side container for auth and user menu */
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+        }
+
+        /* Subtle login button (invisible style) */
+        .btn-login-subtle {
+            background: transparent;
+            color: var(--dark-text) !important;
+            font-weight: 500;
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid transparent;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+            .btn-login-subtle i {
+                color: var(--primary-blue);
+                font-size: 0.9rem;
+                transition: var(--transition);
+            }
+
+            .btn-login-subtle:hover {
+                background: rgba(52, 152, 219, 0.05);
+                border-color: rgba(52, 152, 219, 0.2);
+                transform: translateY(-1px);
+                text-decoration: none;
+            }
+
+                .btn-login-subtle:hover i {
+                    color: var(--primary-green);
+                    transform: translateX(3px);
+                }
+
+        /* User menu (after login) */
+        .user-dropdown {
+            position: relative;
+        }
+
+        .user-avatar {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid white;
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.25);
+            font-size: 1.1rem;
+        }
+
+            .user-avatar:hover {
+                transform: scale(1.05);
+                box-shadow: 0 6px 18px rgba(52, 152, 219, 0.35);
+            }
+
+        .user-dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+            padding: 0.5rem;
+            min-width: 240px;
+            display: none;
+            z-index: 1001;
+            border: 1px solid rgba(52, 152, 219, 0.15);
+            margin-top: 10px;
+        }
+
+            .user-dropdown-menu.show {
+                display: block;
+            }
+
+        .user-dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0.75rem 1rem;
+            color: var(--dark-text);
+            border-radius: 12px;
+            transition: var(--transition);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            width: 100%;
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+
+            .user-dropdown-item i {
+                color: var(--primary-blue);
+                width: 20px;
+                font-size: 1rem;
+            }
+
+            .user-dropdown-item:hover {
+                background: linear-gradient(90deg, rgba(52, 152, 219, 0.08), rgba(39, 174, 96, 0.08));
+                color: var(--primary-blue);
+            }
+
+        /* Logout form styling */
+        .logout-form {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+        }
+
+            .logout-form button {
+                width: 100%;
+                text-align: left;
+                border: none;
+                background: none;
+                font-family: inherit;
+                font-size: inherit;
+                color: inherit;
+            }
+
+        /* User info section */
+        .user-info {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid rgba(52, 152, 219, 0.1);
+            margin-bottom: 0.5rem;
+        }
+
+            .user-info .fw-bold {
+                color: var(--dark-text);
+                font-size: 0.95rem;
+            }
+
+            .user-info .small {
+                font-size: 0.8rem;
+                color: #6c757d;
+            }
+
+        /* Dropdown menus for nav items */
+        .navbar-custom .dropdown-menu {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 0.5rem;
+            margin-top: 10px;
+            background: white;
+            border: 1px solid rgba(52, 152, 219, 0.1);
+        }
+
+        .navbar-custom .dropdown-item {
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            font-weight: 500;
+            color: var(--dark-text);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+            .navbar-custom .dropdown-item i {
+                color: var(--primary-blue);
+                width: 18px;
+            }
+
+            .navbar-custom .dropdown-item:hover {
+                background: linear-gradient(90deg, rgba(52, 152, 219, 0.1), rgba(39, 174, 96, 0.1));
+                color: var(--primary-blue);
+            }
+
+        /* Dropdown divider */
+        .dropdown-divider {
+            margin: 0.5rem 0;
+            border-color: rgba(52, 152, 219, 0.15);
+        }
+
+        /* Responsive adjustments */
+        @@media (max-width: 991.98px) {
+            .navbar-custom .container {
+                flex-wrap: wrap;
+            }
+
+            .navbar-custom .navbar-brand {
+                margin-right: 0;
+            }
+
+                .navbar-custom .navbar-brand img {
+                    height: 35px;
+                }
+
+                .navbar-custom .navbar-brand span {
+                    font-size: 1.3rem;
+                }
+
+            .navbar-collapse {
+                background: white;
+                border-radius: 15px;
+                padding: 1rem;
+                margin-top: 1rem;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+                border: 1px solid rgba(52, 152, 219, 0.1);
+                width: 100%;
+                max-height: 80vh;
+                overflow-y: auto;
+            }
+
+            .navbar-nav {
+                width: 100%;
+                margin-bottom: 1rem;
+            }
+
+            .navbar-right {
+                width: 100%;
+                justify-content: center;
+                border-top: 1px solid rgba(52, 152, 219, 0.2);
+                padding-top: 1rem;
+            }
+
+            .user-dropdown-menu {
+                position: static;
+                box-shadow: none;
+                border: 1px solid rgba(52, 152, 219, 0.1);
+                margin-top: 10px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-custom" id="mainNav">
+            <div class="container">
+                <!-- Logo - Always Left -->
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <img src="~/images/logo.jpg" alt="MerchTrack Logo">
+                    <span class="fw-bold">Merch<span>Track</span></span>
+                </a>
+
+                <!-- Toggler for mobile -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+                        aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Navigation Content -->
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <!-- Left Navigation Items -->
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">
+                                <i class="fas fa-home"></i>Home
+                            </a>
+                        </li>
+
+                        @if (User.Identity?.IsAuthenticated ?? false)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Dashboard" asp-action="Index">
+                                    <i class="fas fa-tachometer-alt"></i>Dashboard
+                                </a>
+                            </li>
+
+                            <!-- Inventory Dropdown -->
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                    <i class="fas fa-box"></i>Inventory
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-controller="Products" asp-action="Index"><i class="fas fa-tag"></i>Products</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Categories" asp-action="Index"><i class="fas fa-folder"></i>Categories</a></li>
+                                </ul>
+                            </li>
+
+                            <!-- Accounting Dropdown -->
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                    <i class="fas fa-book"></i>Accounting
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-controller="Accounts" asp-action="Index"><i class="fas fa-chart-pie"></i>Chart of Accounts</a></li>
+                                    <li><a class="dropdown-item" asp-controller="JournalEntries" asp-action="Index"><i class="fas fa-journal-whills"></i>Journal Entries</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" asp-controller="AccountsPayable" asp-action="Index"><i class="fas fa-arrow-up"></i>Accounts Payable</a></li>
+                                    <li><a class="dropdown-item" asp-controller="AccountsReceivable" asp-action="Index"><i class="fas fa-arrow-down"></i>Accounts Receivable</a></li>
+                                </ul>
+                            </li>
+
+                            <!-- Contacts Dropdown -->
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                    <i class="fas fa-users"></i>Contacts
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-controller="Customers" asp-action="Index"><i class="fas fa-user-tie"></i>Customers</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Vendors" asp-action="Index"><i class="fas fa-truck"></i>Vendors</a></li>
+                                </ul>
+                            </li>
+
+                            @if (User.IsInRole("SuperAdmin") || User.IsInRole("Admin") || User.IsInRole("Manager"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="Reports" asp-action="Index">
+                                        <i class="fas fa-chart-bar"></i>Reports
+                                    </a>
+                                </li>
+                            }
+                        }
+                    </ul>
+
+                    <!-- Right Side - Login/User Menu -->
+                    <div class="navbar-right">
+                        @if (!User.Identity?.IsAuthenticated ?? true)
+                        {
+                            <!-- Subtle Login Button (Before Login) -->
+                            <a class="btn-login-subtle" asp-area="Identity" asp-page="/Account/Login">
+                                <i class="fas fa-sign-in-alt"></i>
+                                <span>Login</span>
+                            </a>
+                        }
+                        else
+                        {
+                            <!-- User Menu (After Login) -->
+                            <div class="user-dropdown">
+                                <div class="user-avatar" id="userAvatar">
+                                    @{
+                                        var userName = User.Identity?.Name ?? "User";
+                                        var displayName = userName.Contains("@") ? userName.Split('@')[0] : userName;
+                                        var initial = displayName.Length > 0 ? displayName[0].ToString().ToUpper() : "U";
+                                    }
+                                    @initial
+                                </div>
+                                <div class="user-dropdown-menu" id="userDropdown">
+                                    <div class="user-info">
+                                        <div class="fw-bold">@displayName</div>
+                                        <div class="small">@User.Identity?.Name</div>
+                                    </div>
+
+                                    <a class="user-dropdown-item" asp-area="Identity" asp-page="/Account/Manage/Index">
+                                        <i class="fas fa-user-circle"></i>
+                                        Profile
+                                    </a>
+
+                                    <a class="user-dropdown-item" asp-area="Identity" asp-page="/Account/Manage/ChangePassword">
+                                        <i class="fas fa-key"></i>
+                                        Change Password
+                                    </a>
+
+                                    <hr class="dropdown-divider">
+
+                                    <form class="logout-form" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })" method="post">
+                                        <button type="submit" class="user-dropdown-item">
+                                            <i class="fas fa-sign-out-alt"></i>
+                                            Logout
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container-fluid px-0">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer mt-auto py-4 bg-light border-top">
+        <div class="container text-center">
+            <div class="row">
+                <div class="col-12">
+                    <span class="text-muted">&copy; 2026 MerchTrack. All rights reserved.</span>
+                </div>
+                <div class="col-12 mt-2">
+                    <a asp-area="" asp-controller="Home" asp-action="Privacy" class="text-muted me-3">Privacy</a>
+                    <a href="#" class="text-muted me-3">Terms</a>
+                    <a href="#" class="text-muted">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('mainNav');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Active link highlighting
+        const currentLocation = location.pathname;
+        const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+        navLinks.forEach(link => {
+            if (link.getAttribute('href') === currentLocation) {
+                link.classList.add('active');
+            }
+        });
+
+        // Close mobile menu on link click
+        const navLinksMobile = document.querySelectorAll('.navbar-nav .nav-link, .dropdown-item, .btn-login-subtle');
+        const navbarCollapse = document.getElementById('navbarContent');
+
+        navLinksMobile.forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth < 992) {
+                    navbarCollapse.classList.remove('show');
+                }
+            });
+        });
+
+        // User dropdown toggle (click instead of hover)
+        const userAvatar = document.getElementById('userAvatar');
+        const userDropdown = document.getElementById('userDropdown');
+
+        if (userAvatar && userDropdown) {
+            userAvatar.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                userDropdown.classList.toggle('show');
+            });
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!userAvatar.contains(e.target) && !userDropdown.contains(e.target)) {
+                    userDropdown.classList.remove('show');
+                }
+            });
+
+            // Prevent dropdown from closing when clicking inside
+            userDropdown.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+        }
+
+        // Handle logout form submission
+        const logoutForm = document.querySelector('.logout-form');
+        if (logoutForm) {
+            logoutForm.addEventListener('submit', function() {
+                // Allow form to submit normally
+                return true;
+            });
+        }
+
+        // Initialize Bootstrap dropdowns
+        var dropdownElementList = [].slice.call(document.querySelectorAll('.dropdown-toggle'))
+        var dropdownList = dropdownElementList.map(function (dropdownToggleEl) {
+            return new bootstrap.Dropdown(dropdownToggleEl)
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

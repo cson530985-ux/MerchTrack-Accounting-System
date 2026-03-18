@@ -1,0 +1,733 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --primary-blue: #2563eb;
+        --primary-green: #059669;
+        --primary-blue-light: #3b82f6;
+        --primary-green-light: #10b981;
+        --light-bg: #f1f5f9;
+        --dark-text: #0f172a;
+        --card-bg: #ffffff;
+        --border-light: #e2e8f0;
+        --shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        --shadow-hover: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+    }
+
+    body {
+        background-color: var(--light-bg);
+        color: var(--dark-text);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        line-height: 1.6;
+    }
+
+    /* Glassmorphism Effect */
+    .glass-effect {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Hero Section with 3D Effect */
+    .hero-section {
+        background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-green) 100%);
+        color: white;
+        padding: 5rem 0;
+        width: 100%;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            animation: float 15s infinite ease-in-out reverse;
+        }
+
+    @@keyframes float {
+        0%, 100% {
+            transform: translate(0, 0) rotate(0deg);
+        }
+
+        33% {
+            transform: translate(40px, -30px) rotate(120deg);
+        }
+
+        66% {
+            transform: translate(-30px, 20px) rotate(240deg);
+        }
+    }
+
+    .hero-title {
+        font-family: 'Poppins', sans-serif;
+        font-size: clamp(2rem, 5vw, 4rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+        text-shadow: 2px 2px 20px rgba(0,0,0,0.2);
+        margin-bottom: 1.5rem;
+        animation: fadeInUp 0.8s ease;
+    }
+
+        .hero-title span {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            display: inline-block;
+        }
+
+            .hero-title span::after {
+                content: '';
+                position: absolute;
+                bottom: -5px;
+                left: 0;
+                width: 100%;
+                height: 3px;
+                background: linear-gradient(90deg, transparent, white, transparent);
+                animation: slideIn 0.8s ease 0.3s both;
+            }
+
+    @@keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@keyframes slideIn {
+        from {
+            width: 0;
+            opacity: 0;
+        }
+
+        to {
+            width: 100%;
+            opacity: 1;
+        }
+    }
+
+    .section-title {
+        font-family: 'Poppins', sans-serif;
+        color: var(--dark-text);
+        font-weight: 700;
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        margin-bottom: 2.5rem;
+        text-align: center;
+        position: relative;
+        padding-bottom: 1rem;
+    }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--primary-green));
+            border-radius: 2px;
+        }
+
+        .section-title span {
+            color: var(--primary-green);
+            position: relative;
+            display: inline-block;
+        }
+
+    .features-wrapper {
+        background: linear-gradient(135deg, #ffffff 0%, var(--light-bg) 100%);
+        padding: 5rem 0;
+        width: 100%;
+    }
+
+    .feature-card {
+        border: none;
+        border-radius: 24px;
+        box-shadow: var(--shadow-md);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        height: 100%;
+        background: var(--card-bg);
+        padding: 2rem 1.5rem;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(255,255,255,0.1);
+        backdrop-filter: blur(10px);
+    }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--primary-green));
+            transform: scaleX(0);
+            transition: transform 0.5s ease;
+            transform-origin: left;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-hover);
+            border-color: transparent;
+        }
+
+    .feature-icon {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2rem;
+        margin-bottom: 1.8rem;
+        box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.3);
+        transition: all 0.3s ease;
+    }
+
+    .feature-card:hover .feature-icon {
+        transform: scale(1.1) rotate(5deg);
+        box-shadow: 0 15px 30px -5px rgba(37, 99, 235, 0.4);
+    }
+
+    .feature-card h5 {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 700;
+        font-size: 1.3rem;
+        margin-bottom: 1.2rem;
+        color: var(--dark-text);
+        letter-spacing: -0.01em;
+    }
+
+    .btn-login {
+        background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+        color: white;
+        border: none;
+        padding: 1rem 3rem;
+        font-size: 1.2rem;
+        font-weight: 600;
+        border-radius: 60px;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.4);
+        position: relative;
+        overflow: hidden;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+    }
+
+        .btn-login::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-login:hover::before {
+            left: 100%;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 20px 35px -5px rgba(37, 99, 235, 0.5);
+            color: white;
+        }
+
+        .btn-login:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+
+    .feature-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+        .feature-list li {
+            padding: 0.7rem 0;
+            font-size: 0.95rem;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+            .feature-list li:hover {
+                transform: translateX(5px);
+                color: var(--primary-blue);
+            }
+
+            .feature-list li:last-child {
+                border-bottom: none;
+            }
+
+        .feature-list i {
+            color: var(--primary-green);
+            width: 22px;
+            font-size: 1rem;
+            margin-right: 10px;
+        }
+
+    .stats-wrapper {
+        background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-green) 100%);
+        padding: 5rem 0;
+        width: 100%;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .stats-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><circle cx="50" cy="50" r="40" fill="white"/></svg>') repeat;
+            background-size: 50px;
+            animation: moveBackground 20s linear infinite;
+        }
+
+    @@keyframes moveBackground {
+        from {
+            background-position: 0 0;
+        }
+
+        to {
+            background-position: 100px 100px;
+        }
+    }
+
+    .stat-number {
+        font-size: clamp(2.5rem, 5vw, 3.5rem);
+        font-weight: 800;
+        color: white;
+        font-family: 'Poppins', sans-serif;
+        line-height: 1.2;
+        text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+        color: rgba(255,255,255,0.9);
+        font-size: 1.2rem;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+    }
+
+    .advantage-card {
+        background: white;
+        border-radius: 20px;
+        padding: 1.8rem 1rem;
+        text-align: center;
+        box-shadow: var(--shadow-md);
+        height: 100%;
+        transition: all 0.3s ease;
+        border: 1px solid var(--border-light);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .advantage-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.05) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .advantage-card:hover::after {
+            opacity: 1;
+        }
+
+        .advantage-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-blue);
+        }
+
+        .advantage-card i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .advantage-card:hover i {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+    .contact-wrapper {
+        background: linear-gradient(135deg, #ffffff 0%, var(--light-bg) 100%);
+        padding: 5rem 0;
+        width: 100%;
+    }
+
+        .contact-wrapper a {
+            transition: all 0.3s ease;
+            position: relative;
+            display: inline-block;
+        }
+
+            .contact-wrapper a:hover {
+                transform: translateY(-5px) scale(1.2);
+            }
+
+            .contact-wrapper a::after {
+                content: '';
+                position: absolute;
+                bottom: -5px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 0;
+                height: 2px;
+                background: var(--primary-blue);
+                transition: width 0.3s ease;
+            }
+
+            .contact-wrapper a:hover::after {
+                width: 100%;
+            }
+
+    /* Responsive Adjustments */
+    @@media (max-width: 768px) {
+        .hero-section {
+            padding: 3rem 0;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+        }
+
+        .feature-card {
+            padding: 1.5rem;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+        }
+
+        .btn-login {
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .hero-title {
+            font-size: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            font-size: 1.5rem;
+        }
+
+        .advantage-card {
+            padding: 1rem;
+        }
+    }
+
+    /* Loading Animation */
+    .animate-on-scroll {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s ease;
+    }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+        width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: var(--light-bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+        border-radius: 5px;
+    }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, var(--primary-blue-light), var(--primary-green-light));
+        }
+</style>
+
+<!-- Hero Section with 3D Effect -->
+<div class="hero-section" id="home">
+    <div class="container position-relative">
+        <div class="row min-vh-50 align-items-center">
+            <div class="col-12 text-center py-5">
+                <h1 class="hero-title">
+                    Welcome to <span>MerchTrack</span>
+                </h1>
+        
+
+                @if (!User.Identity?.IsAuthenticated ?? true)
+                {
+                    <div class="text-center">
+                        <a class="btn btn-login" asp-area="Identity" asp-page="/Account/Login">
+                            <i class="fas fa-sign-in-alt me-2"></i>Login to Your Store
+                        </a>
+                    </div>
+                }
+                else
+                {
+                    <a class="btn btn-login" asp-controller="Dashboard" asp-action="Index">
+                        <i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="features-wrapper" id="features">
+    <div class="container">
+        <h2 class="section-title" data-aos="fade-up">System <span>Features</span></h2>
+
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cash-register"></i>
+                    </div>
+                    <h5 class="fw-bold">Accounting Integration</h5>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> AR, AP, journal entries</li>
+                        <li><i class="fas fa-check-circle"></i> Chart of accounts</li>
+                        <li><i class="fas fa-check-circle"></i> Merchandise-linked records</li>
+                    </ul>
+                    <div class="mt-3">
+                        <span class="badge bg-light text-dark p-2">Essential</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h5 class="fw-bold">Automation</h5>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> Email billing reminders</li>
+                        <li><i class="fas fa-check-circle"></i> API integration support</li>
+                        <li><i class="fas fa-check-circle"></i> Online payment option</li>
+                    </ul>
+                    <div class="mt-3">
+                        <span class="badge bg-light text-dark p-2">Smart</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h5 class="fw-bold">Reporting</h5>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> Real-time dashboard</li>
+                        <li><i class="fas fa-check-circle"></i> Transaction history</li>
+                        <li><i class="fas fa-check-circle"></i> Audit trail tracking</li>
+                    </ul>
+                    <div class="mt-3">
+                        <span class="badge bg-light text-dark p-2">Analytics</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- System Advantages Section -->
+<div class="container my-5">
+    <h2 class="section-title" data-aos="fade-up">System <span>Advantages</span></h2>
+
+    <div class="row g-4">
+        <div class="col-md-3" data-aos="zoom-in" data-aos-delay="100">
+            <div class="advantage-card">
+                <i class="fas fa-globe" style="color: var(--primary-blue);"></i>
+                <h6 class="fw-bold mb-2">Web-Based</h6>
+                <p class="small text-muted mb-0">Accessible anytime, anywhere</p>
+            </div>
+        </div>
+        <div class="col-md-3" data-aos="zoom-in" data-aos-delay="200">
+            <div class="advantage-card">
+                <i class="fas fa-database" style="color: var(--primary-green);"></i>
+                <h6 class="fw-bold mb-2">Centralized</h6>
+                <p class="small text-muted mb-0">All data in one place</p>
+            </div>
+        </div>
+        <div class="col-md-3" data-aos="zoom-in" data-aos-delay="300">
+            <div class="advantage-card">
+                <i class="fas fa-check-circle" style="color: var(--primary-blue);"></i>
+                <h6 class="fw-bold mb-2">Error Reduction</h6>
+                <p class="small text-muted mb-0">Minimize manual mistakes</p>
+            </div>
+        </div>
+        <div class="col-md-3" data-aos="zoom-in" data-aos-delay="400">
+            <div class="advantage-card">
+                <i class="fas fa-chart-line" style="color: var(--primary-green);"></i>
+                <h6 class="fw-bold mb-2">Fast Reports</h6>
+                <p class="small text-muted mb-0">Generate insights instantly</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12" data-aos="fade-up" data-aos-delay="500">
+            <div class="advantage-card p-4">
+                <i class="fas fa-brain" style="color: var(--primary-blue); font-size: 2rem;"></i>
+                <h6 class="fw-bold mt-2">Better Decision Making</h6>
+                <p class="small text-muted mb-0">Improved financial monitoring and strategic insights</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Section -->
+<div class="stats-wrapper">
+    <div class="container">
+        <div class="row g-4 text-center">
+            <div class="col-6 col-md-3" data-aos="flip-up" data-aos-delay="100">
+                <div class="stat-number">10K+</div>
+                <div class="stat-label">Products</div>
+            </div>
+            <div class="col-6 col-md-3" data-aos="flip-up" data-aos-delay="200">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Stores</div>
+            </div>
+            <div class="col-6 col-md-3" data-aos="flip-up" data-aos-delay="300">
+                <div class="stat-number">50K+</div>
+                <div class="stat-label">Transactions</div>
+            </div>
+            <div class="col-6 col-md-3" data-aos="flip-up" data-aos-delay="400">
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Satisfaction</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Contact Section -->
+<div class="contact-wrapper" id="contact">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 mx-auto text-center">
+                <h2 class="section-title" data-aos="fade-up">Contact <span>Us</span></h2>
+                <p class="text-muted mb-5" data-aos="fade-up" data-aos-delay="100">Have questions? We'd love to hear from you!</p>
+                <div class="d-flex justify-content-center gap-4" data-aos="fade-up" data-aos-delay="200">
+                    <a href="#" class="text-primary" title="Email"><i class="fas fa-envelope fa-2x"></i></a>
+                    <a href="#" class="text-success" title="Phone"><i class="fas fa-phone fa-2x"></i></a>
+                    <a href="#" class="text-primary" title="Chat"><i class="fas fa-comment fa-2x"></i></a>
+                    <a href="#" class="text-success" title="Support"><i class="fas fa-headset fa-2x"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<!-- AOS Library for Scroll Animations -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+    // Initialize AOS
+    AOS.init({
+        duration: 800,
+        once: true,
+        offset: 100,
+        easing: 'ease-in-out'
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Parallax effect for hero section
+    window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        const hero = document.querySelector('.hero-section');
+        if (hero) {
+            hero.style.backgroundPositionY = -(scrolled * 0.5) + 'px';
+        }
+    });
+</script>

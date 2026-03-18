@@ -1,0 +1,62 @@
+﻿@{
+    ViewData["Title"] = "Staff Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-gradient-info text-white">
+                <div class="card-body">
+                    <h2 class="mb-0"><i class="bi bi-person-badge"></i> @ViewBag.Role Dashboard</h2>
+                    <p class="mb-0">Welcome back, @User.Identity.Name! You have limited access.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow">
+                <div class="card-header">
+                    <h6 class="m-0 font-weight-bold text-primary">My Tasks</h6>
+                </div>
+                <div class="card-body">
+                    <div class="list-group">
+                        <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            Process Order #1234
+                            <span class="badge bg-warning rounded-pill">Pending</span>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            Update Inventory
+                            <span class="badge bg-primary rounded-pill">Today</span>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            Check Stock Levels
+                            <span class="badge bg-success rounded-pill">Completed</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow">
+                <div class="card-header">
+                    <h6 class="m-0 font-weight-bold text-primary">Recent Activities</h6>
+                </div>
+                <div class="card-body">
+                    <p><i class="bi bi-check-circle text-success"></i> Order #1234 shipped</p>
+                    <p><i class="bi bi-plus-circle text-info"></i> New inventory received</p>
+                    <p><i class="bi bi-exclamation-triangle text-warning"></i> Low stock alert: Product XYZ</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .bg-gradient-info {
+        background: linear-gradient(135deg, #36b9cc 0%, #258391 100%);
+    }
+</style>

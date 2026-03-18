@@ -1,0 +1,810 @@
+﻿@{
+    ViewData["Title"] = "Manager Dashboard";
+}
+
+<style>
+    :root {
+        --primary-purple: #9b59b6;
+        --primary-indigo: #6610f2;
+        --primary-soft-purple: #a463f5;
+        --primary-soft-indigo: #7c4dff;
+        --dark-text: #2c3e50;
+        --light-bg: #f5f0fa;
+        --card-shadow: 0 10px 30px rgba(106, 13, 173, 0.08);
+        --card-hover-shadow: 0 15px 40px rgba(106, 13, 173, 0.15);
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+        background: linear-gradient(135deg, #f5f0fa 0%, #ede7f6 100%);
+        font-family: 'Inter', sans-serif;
+    }
+
+    /* Dashboard Container */
+    .dashboard-container {
+        padding: 30px;
+        max-width: 1600px;
+        margin: 0 auto;
+    }
+
+    /* Header Styles */
+    .dashboard-header {
+        margin-bottom: 30px;
+        position: relative;
+        background: white;
+        border-radius: 25px;
+        padding: 25px 30px;
+        box-shadow: var(--card-shadow);
+        border-left: 5px solid var(--primary-purple);
+    }
+
+        .dashboard-header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--dark-text);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+            .dashboard-header h1 i {
+                background: linear-gradient(135deg, var(--primary-purple), var(--primary-indigo));
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                font-size: 2.5rem;
+            }
+
+    .welcome-badge {
+        background: linear-gradient(135deg, var(--primary-purple), var(--primary-indigo));
+        color: white;
+        padding: 8px 20px;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 5px 15px rgba(155, 89, 182, 0.3);
+    }
+
+    /* Stats Cards - Different style for Manager */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 20px;
+        padding: 20px;
+        box-shadow: var(--card-shadow);
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(155, 89, 182, 0.1);
+    }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(155, 89, 182, 0.03), rgba(102, 16, 242, 0.03));
+            z-index: 0;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--card-hover-shadow);
+            border-color: rgba(155, 89, 182, 0.3);
+        }
+
+    .stat-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 15px;
+        font-size: 1.5rem;
+        position: relative;
+        z-index: 1;
+    }
+
+        .stat-icon.purple {
+            background: linear-gradient(135deg, rgba(155, 89, 182, 0.15), rgba(155, 89, 182, 0.25));
+            color: var(--primary-purple);
+        }
+
+        .stat-icon.indigo {
+            background: linear-gradient(135deg, rgba(102, 16, 242, 0.15), rgba(102, 16, 242, 0.25));
+            color: var(--primary-indigo);
+        }
+
+        .stat-icon.soft-purple {
+            background: linear-gradient(135deg, rgba(164, 99, 245, 0.15), rgba(164, 99, 245, 0.25));
+            color: var(--primary-soft-purple);
+        }
+
+    .stat-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--dark-text);
+        margin-bottom: 3px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .stat-label {
+        color: #7f8c8d;
+        font-size: 0.85rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .stat-progress {
+        margin-top: 15px;
+        height: 6px;
+        background: #f0f0f0;
+        border-radius: 3px;
+        overflow: hidden;
+        position: relative;
+        z-index: 1;
+    }
+
+    .stat-progress-bar {
+        height: 100%;
+        background: linear-gradient(90deg, var(--primary-purple), var(--primary-indigo));
+        border-radius: 3px;
+        width: 0%;
+        transition: width 0.3s ease;
+    }
+
+    /* Task Grid */
+    .task-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    /* Task Cards */
+    .task-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: var(--card-shadow);
+        overflow: hidden;
+    }
+
+    .card-header-custom {
+        padding: 20px 25px;
+        border-bottom: 1px solid rgba(155, 89, 182, 0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: white;
+    }
+
+        .card-header-custom h5 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark-text);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+            .card-header-custom h5 i {
+                color: var(--primary-purple);
+            }
+
+    .badge-count {
+        background: linear-gradient(135deg, rgba(155, 89, 182, 0.1), rgba(155, 89, 182, 0.2));
+        color: var(--primary-purple);
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    /* Task Items */
+    .task-item {
+        display: flex;
+        align-items: center;
+        padding: 15px 25px;
+        border-bottom: 1px solid rgba(155, 89, 182, 0.05);
+        transition: var(--transition);
+    }
+
+        .task-item:hover {
+            background: rgba(155, 89, 182, 0.02);
+            transform: translateX(5px);
+        }
+
+        .task-item:last-child {
+            border-bottom: none;
+        }
+
+    .task-check {
+        margin-right: 15px;
+    }
+
+        .task-check input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--primary-purple);
+        }
+
+    .task-content {
+        flex: 1;
+    }
+
+    .task-title {
+        font-weight: 600;
+        color: var(--dark-text);
+        margin-bottom: 3px;
+    }
+
+    .task-meta {
+        display: flex;
+        gap: 15px;
+        font-size: 0.8rem;
+        color: #7f8c8d;
+    }
+
+        .task-meta i {
+            margin-right: 3px;
+            font-size: 0.7rem;
+        }
+
+    .task-priority {
+        padding: 3px 10px;
+        border-radius: 12px;
+        font-size: 0.7rem;
+        font-weight: 600;
+    }
+
+    .priority-high {
+        background: rgba(231, 76, 60, 0.1);
+        color: #e74c3c;
+    }
+
+    .priority-medium {
+        background: rgba(241, 196, 15, 0.1);
+        color: #f39c12;
+    }
+
+    .priority-low {
+        background: rgba(46, 204, 113, 0.1);
+        color: #27ae60;
+    }
+
+    /* Team Grid */
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .team-member {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        background: #f8f9fa;
+        border-radius: 15px;
+        transition: var(--transition);
+    }
+
+        .team-member:hover {
+            background: white;
+            box-shadow: var(--card-shadow);
+            transform: translateY(-3px);
+        }
+
+    .member-avatar {
+        width: 45px;
+        height: 45px;
+        background: linear-gradient(135deg, var(--primary-purple), var(--primary-indigo));
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 600;
+        font-size: 1.1rem;
+    }
+
+    .member-info {
+        flex: 1;
+    }
+
+    .member-name {
+        font-weight: 600;
+        color: var(--dark-text);
+        font-size: 0.9rem;
+        margin-bottom: 2px;
+    }
+
+    .member-role {
+        font-size: 0.7rem;
+        color: #7f8c8d;
+    }
+
+    .member-status {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        margin-left: 5px;
+    }
+
+    .status-online {
+        background: #27ae60;
+        box-shadow: 0 0 0 2px rgba(39, 174, 96, 0.2);
+    }
+
+    .status-away {
+        background: #f39c12;
+        box-shadow: 0 0 0 2px rgba(243, 156, 18, 0.2);
+    }
+
+    .status-offline {
+        background: #95a5a6;
+        box-shadow: 0 0 0 2px rgba(149, 165, 166, 0.2);
+    }
+
+    /* Performance Widget */
+    .performance-widget {
+        background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        border-radius: 15px;
+        padding: 20px;
+        margin-top: 20px;
+    }
+
+    .metric-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .metric-label {
+        color: #7f8c8d;
+        font-size: 0.9rem;
+    }
+
+    .metric-value {
+        font-weight: 700;
+        color: var(--dark-text);
+    }
+
+    .metric-bar {
+        height: 8px;
+        background: #f0f0f0;
+        border-radius: 4px;
+        margin-top: 5px;
+        overflow: hidden;
+    }
+
+    .metric-bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--primary-purple), var(--primary-indigo));
+        border-radius: 4px;
+        transition: width 0.3s ease;
+    }
+
+    /* Quick Actions */
+    .quick-actions {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .action-btn-manager {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding: 20px;
+        background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        border: 1px solid rgba(155, 89, 182, 0.1);
+        border-radius: 15px;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+        .action-btn-manager:hover {
+            background: linear-gradient(135deg, var(--primary-purple), var(--primary-indigo));
+            transform: translateY(-5px);
+            box-shadow: var(--card-hover-shadow);
+        }
+
+            .action-btn-manager:hover i {
+                color: white;
+            }
+
+            .action-btn-manager:hover span {
+                color: white;
+            }
+
+        .action-btn-manager i {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, var(--primary-purple), var(--primary-indigo));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: var(--transition);
+        }
+
+        .action-btn-manager span {
+            font-weight: 600;
+            color: var(--dark-text);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .action-btn-manager small {
+            color: #7f8c8d;
+            font-size: 0.7rem;
+            transition: var(--transition);
+        }
+
+        .action-btn-manager:hover small {
+            color: rgba(255,255,255,0.8);
+        }
+
+    /* Responsive */
+    @@media (max-width: 1200px) {
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .task-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .dashboard-container {
+            padding: 15px;
+        }
+
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .team-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .quick-actions {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<div class="dashboard-container">
+    <!-- Header Section -->
+    <div class="dashboard-header">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <h1>
+                    <i class="fas fa-user-tie"></i>
+                    Manager Dashboard
+                </h1>
+                <div class="welcome-badge">
+                    <i class="fas fa-user-circle"></i>
+                    Welcome back, @User.Identity?.Name
+                </div>
+            </div>
+            <div class="d-flex gap-2">
+                <button class="btn" style="background: rgba(155, 89, 182, 0.1); color: var(--primary-purple); border-radius: 10px; padding: 10px 20px;">
+                    <i class="fas fa-calendar-alt me-2"></i>Team Schedule
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon purple">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-value">12</div>
+            <div class="stat-label">Team Members</div>
+            <div class="stat-progress">
+                <div class="stat-progress-bar" style="width: 100%"></div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon indigo">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-value">87</div>
+            <div class="stat-label">Completed Tasks</div>
+            <div class="stat-progress">
+                <div class="stat-progress-bar" style="width: 85%"></div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon soft-purple">
+                <i class="fas fa-hourglass-half"></i>
+            </div>
+            <div class="stat-value">15</div>
+            <div class="stat-label">Pending Tasks</div>
+            <div class="stat-progress">
+                <div class="stat-progress-bar" style="width: 45%"></div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon" style="background: rgba(231, 76, 60, 0.1); color: #e74c3c;">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="stat-value">3</div>
+            <div class="stat-label">Overdue</div>
+            <div class="stat-progress">
+                <div class="stat-progress-bar" style="width: 25%; background: #e74c3c;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Task Grid -->
+    <div class="task-grid">
+        <!-- Task Overview -->
+        <div class="task-card">
+            <div class="card-header-custom">
+                <h5>
+                    <i class="fas fa-tasks"></i>
+                    Task Overview
+                </h5>
+                <span class="badge-count">12 Active</span>
+            </div>
+            <div class="task-list">
+                <div class="task-item">
+                    <div class="task-check">
+                        <input type="checkbox">
+                    </div>
+                    <div class="task-content">
+                        <div class="task-title">Update Inventory System</div>
+                        <div class="task-meta">
+                            <span><i class="far fa-user"></i> John Doe</span>
+                            <span><i class="far fa-clock"></i> Due Feb 15</span>
+                        </div>
+                    </div>
+                    <span class="task-priority priority-high">High</span>
+                </div>
+                <div class="task-item">
+                    <div class="task-check">
+                        <input type="checkbox" checked>
+                    </div>
+                    <div class="task-content">
+                        <div class="task-title">Process Orders</div>
+                        <div class="task-meta">
+                            <span><i class="far fa-user"></i> Jane Smith</span>
+                            <span><i class="far fa-clock"></i> Completed</span>
+                        </div>
+                    </div>
+                    <span class="task-priority priority-medium">Medium</span>
+                </div>
+                <div class="task-item">
+                    <div class="task-check">
+                        <input type="checkbox">
+                    </div>
+                    <div class="task-content">
+                        <div class="task-title">Quality Check</div>
+                        <div class="task-meta">
+                            <span><i class="far fa-user"></i> Mike Johnson</span>
+                            <span><i class="far fa-clock"></i> Due Feb 18</span>
+                        </div>
+                    </div>
+                    <span class="task-priority priority-low">Low</span>
+                </div>
+                <div class="task-item">
+                    <div class="task-check">
+                        <input type="checkbox">
+                    </div>
+                    <div class="task-content">
+                        <div class="task-title">Staff Training</div>
+                        <div class="task-meta">
+                            <span><i class="far fa-user"></i> Sarah Wilson</span>
+                            <span><i class="far fa-clock"></i> Due Feb 20</span>
+                        </div>
+                    </div>
+                    <span class="task-priority priority-medium">Medium</span>
+                </div>
+            </div>
+            <div class="card-footer bg-white border-top p-3">
+                <a href="#" class="text-decoration-none" style="color: var(--primary-purple);">View All Tasks <i class="fas fa-arrow-right ms-2"></i></a>
+            </div>
+        </div>
+
+        <!-- Team & Performance -->
+        <div>
+            <!-- Team Status -->
+            <div class="task-card mb-4">
+                <div class="card-header-custom">
+                    <h5>
+                        <i class="fas fa-users-cog"></i>
+                        Team Status
+                    </h5>
+                    <span class="badge-count">Online 8/12</span>
+                </div>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="member-avatar">JD</div>
+                        <div class="member-info">
+                            <div class="member-name">John Doe</div>
+                            <div class="member-role">Senior Staff</div>
+                        </div>
+                        <div class="member-status status-online"></div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">JS</div>
+                        <div class="member-info">
+                            <div class="member-name">Jane Smith</div>
+                            <div class="member-role">Staff</div>
+                        </div>
+                        <div class="member-status status-online"></div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">MJ</div>
+                        <div class="member-info">
+                            <div class="member-name">Mike Johnson</div>
+                            <div class="member-role">Staff</div>
+                        </div>
+                        <div class="member-status status-away"></div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">SW</div>
+                        <div class="member-info">
+                            <div class="member-name">Sarah Wilson</div>
+                            <div class="member-role">Junior Staff</div>
+                        </div>
+                        <div class="member-status status-offline"></div>
+                    </div>
+                </div>
+                <div class="card-footer bg-white border-top p-3">
+                    <a href="#" class="text-decoration-none" style="color: var(--primary-purple);">View All Team <i class="fas fa-arrow-right ms-2"></i></a>
+                </div>
+            </div>
+
+            <!-- Performance Widget -->
+            <div class="task-card">
+                <div class="card-header-custom">
+                    <h5>
+                        <i class="fas fa-chart-line"></i>
+                        Team Performance
+                    </h5>
+                </div>
+                <div class="performance-widget">
+                    <div class="metric-item">
+                        <span class="metric-label">Productivity</span>
+                        <span class="metric-value">89%</span>
+                    </div>
+                    <div class="metric-bar">
+                        <div class="metric-bar-fill" style="width: 89%"></div>
+                    </div>
+
+                    <div class="metric-item mt-3">
+                        <span class="metric-label">Task Completion</span>
+                        <span class="metric-value">85%</span>
+                    </div>
+                    <div class="metric-bar">
+                        <div class="metric-bar-fill" style="width: 85%"></div>
+                    </div>
+
+                    <div class="metric-item mt-3">
+                        <span class="metric-label">On-Time Delivery</span>
+                        <span class="metric-value">92%</span>
+                    </div>
+                    <div class="metric-bar">
+                        <div class="metric-bar-fill" style="width: 92%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="task-card mt-4">
+        <div class="card-header-custom">
+            <h5>
+                <i class="fas fa-bolt"></i>
+                Quick Actions
+            </h5>
+        </div>
+        <div class="quick-actions">
+            <div class="action-btn-manager" onclick="location.href='#'">
+                <i class="fas fa-plus-circle"></i>
+                <span>Assign Task</span>
+                <small>Create new task</small>
+            </div>
+            <div class="action-btn-manager" onclick="location.href='#'">
+                <i class="fas fa-chart-bar"></i>
+                <span>View Reports</span>
+                <small>Team analytics</small>
+            </div>
+            <div class="action-btn-manager" onclick="location.href='#'">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Schedule</span>
+                <small>Team calendar</small>
+            </div>
+            <div class="action-btn-manager" onclick="location.href='#'">
+                <i class="fas fa-comments"></i>
+                <span>Team Chat</span>
+                <small>Communication</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upcoming Deadlines -->
+    <div class="task-card mt-4">
+        <div class="card-header-custom">
+            <h5>
+                <i class="fas fa-clock"></i>
+                Upcoming Deadlines
+            </h5>
+            <span class="badge-count">5 This Week</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Task</th>
+                        <th>Assigned To</th>
+                        <th>Due Date</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Inventory Audit</td>
+                        <td>John Doe</td>
+                        <td>Feb 15, 2026</td>
+                        <td><span class="task-priority priority-high">High</span></td>
+                        <td><span class="badge bg-warning">In Progress</span></td>
+                    </tr>
+                    <tr>
+                        <td>Monthly Report</td>
+                        <td>Jane Smith</td>
+                        <td>Feb 16, 2026</td>
+                        <td><span class="task-priority priority-medium">Medium</span></td>
+                        <td><span class="badge bg-secondary">Pending</span></td>
+                    </tr>
+                    <tr>
+                        <td>Team Meeting</td>
+                        <td>All Staff</td>
+                        <td>Feb 17, 2026</td>
+                        <td><span class="task-priority priority-low">Low</span></td>
+                        <td><span class="badge bg-info">Scheduled</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer bg-white border-top p-3">
+            <a href="#" class="text-decoration-none" style="color: var(--primary-purple);">View Full Schedule <i class="fas fa-arrow-right ms-2"></i></a>
+        </div>
+    </div>
+</div>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
